@@ -1,0 +1,51 @@
+name: Extract schema
+
+# Regenerate a mod-version schema from the PUBLIC mod repo and open a PR for
+# human review (PLAN.md §7.3). No authed/granted access to the mod is used: the
+# clone is read-only over https. Runs on the same self-hosted runner as deploy.
+on:
+  workflow_dispatch:
+    inputs:
+      modRef:
+        description: "Mod tag/branch to extract (e.g. 1.21.11 or a future 2.8.0 tag)"
+        required: true
+        default: "1.21.11"
+
+concurrency:
+  group: extract-schema
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: hetzner
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup
+        uses: ./.gitea/actions/setup
+
+      - name: Clone mod (public, read-only)
+        shell: bash
+        run: |
+          rm -rf .mod-clone
+          # Full clone so origin/<branch> refs exist for the cross-branch guard.
+          git clone https://github.com/denisnumb/discord-chat-mod .mod-clone
+          git -C .mod-clone checkout "${{ github.event.inputs.modRef }}"
+
+      - name: Extract schema + golden fixtures
+        shell: bash
+        run: pnpm extract -- --mod-dir .mod-clone --write-fixtures
+
+      - name: Cross-check (golden TOML + cross-branch hash drift)
+        shell: bash
+        run: pnpm crosscheck -- --mod-dir .mod-clone
+
+      # TODO(deploy): opening the PR needs a Gitea token with repo write scope
+      # (secrets.GITEA_TOKEN) and the `tea` CLI configured on the runner. Until
+      # that secret is provisioned, this step prints the diff for manual PR.
+      - name: Summarize changes
+        shell: bash
+        run: |
+          rm -rf .mod-clone
+          git status --porcelain
+          git --no-pager diff --stat

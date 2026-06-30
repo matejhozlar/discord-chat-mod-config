@@ -1,0 +1,1140 @@
+{
+  "modVersion": "2.7.0",
+  "minecraftVersions": [
+    "1.20.1",
+    "1.21.1",
+    "1.21.8",
+    "1.21.9",
+    "1.21.10",
+    "1.21.11"
+  ],
+  "files": {
+    "common": {
+      "fileName": "discord_chat_mod-common.toml",
+      "nodes": [
+        {
+          "path": "discordBotToken",
+          "type": "string",
+          "section": "general",
+          "sourceOrder": 0,
+          "default": "",
+          "comment": " Read more about configuration here: https://github.com/denisnumb/discord-chat-mod/wiki\n \n Bot access token\n [!] Make sure all Privileged Gateway Intents are enabled on https://discord.com/developers/applications/<your_app_id>/bot\n [!] Make sure the bot has the following permissions on the server:\n [!] - VIEW_CHANNEL\n [!] - MESSAGE_SEND\n [!] - MESSAGE_SEND_IN_THREADS\n [!] - MESSAGE_EMBED_LINKS\n [!] - MESSAGE_ATTACH_FILES\n [!] - PIN_MESSAGES\n [!] - MESSAGE_HISTORY"
+        },
+        {
+          "path": "modLocale",
+          "type": "enum",
+          "section": "general",
+          "sourceOrder": 1,
+          "default": "en_us",
+          "comment": " Mod locale",
+          "enumValues": [
+            "af_za",
+            "ar_sa",
+            "ast_es",
+            "az_az",
+            "ba_ru",
+            "bar",
+            "be_by",
+            "be_latn",
+            "bg_bg",
+            "br_fr",
+            "brb",
+            "bs_ba",
+            "ca_es",
+            "cs_cz",
+            "cv_cu",
+            "cy_gb",
+            "da_dk",
+            "de_at",
+            "de_ch",
+            "de_de",
+            "el_gr",
+            "en_au",
+            "en_ca",
+            "en_gb",
+            "en_nz",
+            "en_pt",
+            "en_ud",
+            "enp",
+            "enws",
+            "eo_uy",
+            "es_ar",
+            "es_cl",
+            "es_ec",
+            "es_es",
+            "es_mx",
+            "es_uy",
+            "es_ve",
+            "esan",
+            "et_ee",
+            "eu_es",
+            "fa_ir",
+            "fi_fi",
+            "fil_ph",
+            "fo_fo",
+            "fr_ca",
+            "fr_ch",
+            "fr_fr",
+            "fra_de",
+            "fur_it",
+            "fy_nl",
+            "ga_ie",
+            "gd_gb",
+            "gl_es",
+            "hal_ua",
+            "haw_us",
+            "he_il",
+            "hi_in",
+            "hn_no",
+            "hr_hr",
+            "hu_hu",
+            "hy_am",
+            "id_id",
+            "ig_ng",
+            "io_en",
+            "is_is",
+            "isv",
+            "it_it",
+            "ja_jp",
+            "jbo_en",
+            "ka_ge",
+            "kk_kz",
+            "kn_in",
+            "ko_kr",
+            "ksh",
+            "kw_gb",
+            "ky_kg",
+            "la_la",
+            "lb_lu",
+            "li_li",
+            "lmo",
+            "lo_la",
+            "lol_us",
+            "lt_lt",
+            "lv_lv",
+            "lzh",
+            "mk_mk",
+            "mn_mn",
+            "ms_my",
+            "mt_mt",
+            "nah",
+            "nds_de",
+            "nl_be",
+            "nl_nl",
+            "nn_no",
+            "no_no",
+            "oc_fr",
+            "ovd",
+            "pl_pl",
+            "pls",
+            "pt_br",
+            "pt_pt",
+            "qcb_es",
+            "qid",
+            "qya_aa",
+            "ro_ro",
+            "rpr",
+            "ru_ru",
+            "ry_ua",
+            "sah_sah",
+            "se_no",
+            "sk_sk",
+            "sl_si",
+            "so_so",
+            "sq_al",
+            "sr_cs",
+            "sr_sp",
+            "sv_se",
+            "sxu",
+            "szl",
+            "ta_in",
+            "th_th",
+            "tl_ph",
+            "tlh_aa",
+            "tok",
+            "tr_tr",
+            "tt_ru",
+            "tzo_mx",
+            "uk_ua",
+            "val_es",
+            "vec_it",
+            "vi_vn",
+            "vp_vl",
+            "yi_de",
+            "yo_ng",
+            "zh_cn",
+            "zh_hk",
+            "zh_tw",
+            "zlm_arab"
+          ]
+        },
+        {
+          "path": "utcOffsetHours",
+          "type": "integer",
+          "section": "general",
+          "sourceOrder": 2,
+          "default": 0,
+          "comment": " The offset of the current time from UTC in hours.\n Used to generate timestamps for message style configurations.\n Default: 0\n Range: -12 ~ 14",
+          "constraints": {
+            "min": -12,
+            "max": 14
+          }
+        },
+        {
+          "path": "enableBotPresenceStatus",
+          "type": "boolean",
+          "section": "general",
+          "sourceOrder": 3,
+          "default": true,
+          "comment": " If true, the bot's Discord presence (custom status) will display the current online player count, e.g. \"Online: 3/20\".\n Set to false to disable the presence status entirely (the bot will appear without a custom status)."
+        },
+        {
+          "path": "mentionBots",
+          "type": "boolean",
+          "section": "general",
+          "sourceOrder": 4,
+          "default": true,
+          "comment": " If true, Discord bots are included in the @-autocomplete shown in Minecraft chat and can be mentioned from the server.\n Set to false to hide bots from the autocomplete and stop resolving \"@botname\" in player messages into a Discord mention."
+        },
+        {
+          "path": "guilds",
+          "type": "array<table>",
+          "section": "guilds",
+          "sourceOrder": 5,
+          "repeatable": true,
+          "itemSchemaRef": "#guild",
+          "comment": null
+        },
+        {
+          "path": "logsConfig.logDiscordMessages",
+          "type": "boolean",
+          "section": "logs",
+          "sourceOrder": 6,
+          "default": true,
+          "comment": " Do logging to the server console messages from discord"
+        },
+        {
+          "path": "logsConfig.logDiscordErrorsToServerChat",
+          "type": "boolean",
+          "section": "logs",
+          "sourceOrder": 7,
+          "default": true,
+          "comment": " Notify about internal Discord interaction errors in the server's in-game chat"
+        },
+        {
+          "path": "logsConfig.discordErrorsChatPlayerSelector",
+          "type": "string",
+          "section": "logs",
+          "sourceOrder": 8,
+          "default": "@a",
+          "comment": " If logDiscordErrorsToServerChat=true, then the errors in the chat will be seen by players with the specified selector\n By default, \"@a\" — all players. You can specify a specific nickname or attribute, for example, \"@a[tag=admin]\""
+        },
+        {
+          "path": "logsConfig.serverLogsToDiscordEnabled",
+          "type": "boolean",
+          "section": "logs",
+          "sourceOrder": 9,
+          "default": false,
+          "comment": " Enable sending server logs to Discord\n [!] When enabling, you must also specify a serverLogsChannelId in the guilds section"
+        },
+        {
+          "path": "logsConfig.serverLogsToDiscordLoggingLevel",
+          "type": "enum",
+          "section": "logs",
+          "sourceOrder": 10,
+          "default": "INFO",
+          "comment": " The minimum level of logs that will be sent to Discord.\n Possible values: ERROR, WARN, INFO",
+          "enumValues": [
+            "INFO",
+            "WARN",
+            "ERROR"
+          ],
+          "constraints": {
+            "ci": true
+          }
+        },
+        {
+          "path": "logsConfig.serverLogsPattern",
+          "type": "string",
+          "section": "logs",
+          "sourceOrder": 11,
+          "default": "[%d{HH:mm:ss}] [%t/%level] (%logger{1}) %msg%n",
+          "comment": " Log4j pattern for formatting server logs sent to Discord.\n Common placeholders: %d{HH:mm:ss} (time), %t (thread), %level (level), %logger{1} (class), %msg (message), %n (newline)\n Example (clean): \"[%d{HH:mm:ss}] %msg%n\"\n Example (verbose): \"[%d{HH:mm:ss}] [%t/%level] (%logger{1}) %msg%n\""
+        },
+        {
+          "path": "logsConfig.commandLogEnabled",
+          "type": "boolean",
+          "section": "logs",
+          "sourceOrder": 12,
+          "default": false,
+          "comment": " Enable logging of commands executed by players to a Discord channel (Guild defaultChannel by default).\n Command log channel can be overridden for each guild in the guilds.channelOverrides section.\n Only commands from players whose permission level is at least commandLogMinPermissionLevel are logged."
+        },
+        {
+          "path": "logsConfig.commandLogMinPermissionLevel",
+          "type": "integer",
+          "section": "logs",
+          "sourceOrder": 13,
+          "default": 2,
+          "comment": " Minimum permission level required for a player's commands to be logged (0-4).\n 0 = all players, 2 = operators (default), 3 = admins, 4 = owners.",
+          "constraints": {
+            "min": 0,
+            "max": 4
+          }
+        },
+        {
+          "path": "logsConfig.commandLogIgnoredCommands",
+          "type": "list<string>",
+          "section": "logs",
+          "sourceOrder": 14,
+          "default": [],
+          "comment": " Comma-separated list of root command names to skip (without the leading /).\n Matching is case-insensitive. Example: [\"msg\", \"tell\", \"w\", \"help\", \"list\"]\n Leave blank to log every command that passes the permission level filter."
+        },
+        {
+          "path": "webhookModeConfig.enableWebhookMode",
+          "type": "boolean",
+          "section": "webhook",
+          "sourceOrder": 15,
+          "default": false,
+          "comment": " If true, server and player messages will be sent in webhook mode.\n [!] Webhook mode works only in regular channels (Threads does not work)\n [!] The bot must have Manage Webhooks permission"
+        },
+        {
+          "path": "webhookModeConfig.webhookServerName",
+          "type": "string",
+          "section": "webhook",
+          "sourceOrder": 16,
+          "default": "Minecraft Server",
+          "comment": " Webhook name for displaying server messages"
+        },
+        {
+          "path": "webhookModeConfig.webhookServerAvatarUrl",
+          "type": "string",
+          "section": "webhook",
+          "sourceOrder": 17,
+          "default": "",
+          "comment": " Avatar url for the webhook for displaying server messages\n Leave blank to display the connected bot's avatar"
+        },
+        {
+          "path": "webhookModeConfig.enableSetAvatarUrlCommand",
+          "type": "boolean",
+          "section": "webhook",
+          "sourceOrder": 18,
+          "default": true,
+          "comment": " If true, then all players will have access to the /set_avatar_url <url> command to set a custom avatar, which will be used instead of the webhookPlayerAvatarUrl parameter.\n The /remove_avatar_url command will also be available to remove an avatar."
+        },
+        {
+          "path": "webhookModeConfig.webhookPlayerAvatarUrl",
+          "type": "string",
+          "section": "webhook",
+          "sourceOrder": 19,
+          "default": "https://mc-heads.net/avatar/<name>.png",
+          "comment": " Url to get the player's display avatar\n You can specify a link with dynamic parameters <uuid>, <name> and <texture>, which will be automatically substituted when requesting an image\n <uuid> - player's UUID\n <name> - player's nickname\n <texture> - texture hash from the player's GameProfile (works with skin mods like Fabric Tailor or SkinRestorer that write into the server-side profile). Example: https://mc-heads.net/avatar/<texture>\n Default: https://mc-heads.net/avatar/<name>.png"
+        },
+        {
+          "path": "webhookModeConfig.webhookPlayerDefaultAvatarUrl",
+          "type": "string",
+          "section": "webhook",
+          "sourceOrder": 20,
+          "default": "https://mc-heads.net/avatar/steve_head_png",
+          "comment": " Url to get the player's display avatar if dynamic link is invalid\n Default: https://mc-heads.net/avatar/steve_head_png"
+        },
+        {
+          "path": "discordProxyConfig.proxyHostname",
+          "type": "string",
+          "section": "proxy",
+          "sourceOrder": 21,
+          "default": "",
+          "comment": " Configuring the HTTP proxy when connecting with Discord. Do not modify if you don't understand what this is."
+        },
+        {
+          "path": "discordProxyConfig.proxyPort",
+          "type": "integer",
+          "section": "proxy",
+          "sourceOrder": 22,
+          "default": 1234,
+          "comment": " Default: 1234\n Range: 0 ~ 65535",
+          "constraints": {
+            "min": 0,
+            "max": 65535
+          }
+        },
+        {
+          "path": "discordProxyConfig.proxyUser",
+          "type": "string",
+          "section": "proxy",
+          "sourceOrder": 23,
+          "default": "",
+          "comment": " Leave blank if no certificate required."
+        },
+        {
+          "path": "discordProxyConfig.proxyPassword",
+          "type": "string",
+          "section": "proxy",
+          "sourceOrder": 24,
+          "default": "",
+          "comment": null
+        },
+        {
+          "path": "minecraftChatStyle.enableMinecraftChatCustomization",
+          "type": "boolean",
+          "section": "minecraftStyle",
+          "sourceOrder": 25,
+          "default": false,
+          "comment": " If true, messages in the game chat will be formatted in the formats specified below.\n For each format, you can use dynamic parameters specified in the comment above the parameter.\n Global parameters available for all styles listed below:\n {HH}, {MM}, {SS} — Hours, minutes, and seconds at the time the message was sent. Example usage: \"[{HH}:{MM}] <{player}> {message}\"\n {x}, {y}, {z}, {dimension} — the player's coordinates and dimension name\n You can read more about this configuration section and see examples here: https://github.com/denisnumb/discord-chat-mod/wiki/Minecraft-Chat-Customization\n [!] If enabled, make sure you don't have any other chat styling mods installed."
+        },
+        {
+          "path": "minecraftChatStyle.minecraftChatLinkColor",
+          "type": "color",
+          "section": "minecraftStyle",
+          "sourceOrder": 26,
+          "default": "#00b7ff",
+          "comment": " Color of links in game chat"
+        },
+        {
+          "path": "minecraftChatStyle.minecraftDiscordMessagesStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 27,
+          "default": "**<#5f78d9>[discord]<#5f78d9/>** <{member}> {message}",
+          "comment": " Style for displaying Discord messages in game chat\n Parameters: {guild}, {member}, {message}\n Default: \"**<#5f78d9>[discord]<#5f78d9/>** <{member}> {message}\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftPlayerMessageStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 28,
+          "default": "<{player}> {message}",
+          "comment": " Chat message from player\n Parameters: {player}, {message}\n Default: \"<{player}> {message}\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftPlayerJoinedStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 29,
+          "default": "<yellow>{player} {multiplayer.player.joined}<yellow/>",
+          "comment": " Player joined the game\n Parameters: {player}, {multiplayer.player.joined}\n Default: \"<yellow>{player} {multiplayer.player.joined}<yellow/>\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftPlayerLeftStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 30,
+          "default": "<yellow>{player} {multiplayer.player.left}<yellow/>",
+          "comment": " Player left the game\n Parameters: {player}, {multiplayer.player.left}\n Default: \"<yellow>{player} {multiplayer.player.left}<yellow/>\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftPlayerDeathCauseStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 31,
+          "default": "{death_cause}",
+          "comment": " Player death message\n Death messages are composite and contain: Player Name, Cause of Death, Second Entity (optional), Murder Weapon (optional).\n You can customize them separately using the configuration fields below.\n Parameters: {death_cause}, {player}, {second_entity}, {item}"
+        },
+        {
+          "path": "minecraftChatStyle.minecraftPlayerDeathNameStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 32,
+          "default": "{player}",
+          "comment": null
+        },
+        {
+          "path": "minecraftChatStyle.minecraftPlayerDeathSecondEntityNameStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 33,
+          "default": "{second_entity}",
+          "comment": null
+        },
+        {
+          "path": "minecraftChatStyle.minecraftPlayerDeathWeaponStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 34,
+          "default": "{item}",
+          "comment": null
+        },
+        {
+          "path": "minecraftChatStyle.minecraftPlayerAdvancementTaskStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 35,
+          "default": "{player} {chat.type.advancement.task} <green>{advancement}<green/>",
+          "comment": " Player has made the advancement\n Parameters: {player}, {chat.type.advancement.task}, {advancement}\n Default: \"{player} {chat.type.advancement.task} <green>{advancement}<green/>\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftPlayerAdvancementGoalStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 36,
+          "default": "{player} {chat.type.advancement.goal} <green>{advancement}<green/>",
+          "comment": " Player has reached the goal\n Parameters: {player}, {chat.type.advancement.goal}, {advancement}\n Default: \"{player} {chat.type.advancement.goal} <green>{advancement}<green/>\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftPlayerAdvancementChallengeStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 37,
+          "default": "{player} {chat.type.advancement.challenge} <darkpurple>{advancement}<darkpurple/>",
+          "comment": " Player has completed the challenge\n Parameters: {player}, {chat.type.advancement.challenge}, {advancement}\n Default: \"{player} {chat.type.advancement.challenge} <darkpurple>{advancement}<darkpurple/>\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftTeamMessageSentStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 38,
+          "default": "-> {team} <{player}> {message}",
+          "comment": " Team message sent by the player\n Parameters: {team}, {player}, {message}\n Default: \"-> {team} <{player}> {message}\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftTeamMessageReceivedStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 39,
+          "default": "{team} <{player}> {message}",
+          "comment": " Team message received from any player\n Parameters: {team}, {player}, {message}\n Default: \"{team} <{player}> {message}\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftTellMessageSentStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 40,
+          "default": "<grey>*{commands.message.display.outgoing} {receiver}: {message}*<grey/>",
+          "comment": " Private message sent by the player using /tell or /msg command\n Parameters: {commands.message.display.outgoing}, {receiver}, {message}\n Default: \"<grey>*{commands.message.display.outgoing} {receiver}: {message}*<grey/>\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftTellMessageReceivedStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 41,
+          "default": "<grey>*{sender} {commands.message.display.incoming}: {message}*<grey/>",
+          "comment": " Private message received from any player who used the /tell or /msg command\n Parameters: {sender}, {commands.message.display.incoming}, {message}\n Default: \"<grey>*{sender} {commands.message.display.incoming}: {message}*<grey/>\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftSayCommandStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 42,
+          "default": "[{player}] {message}",
+          "comment": " Chat message from player sent using /say command\n Parameters: {player}, {message}\n Default: \"[{player}] {message}\""
+        },
+        {
+          "path": "minecraftChatStyle.minecraftMeCommandStyle",
+          "type": "string",
+          "section": "minecraftStyle",
+          "sourceOrder": 43,
+          "default": "* {player} {message}",
+          "comment": " Chat message from player sent using /me command\n Parameters: {player}, {message}\n Default: \"* {player} {message}\""
+        },
+        {
+          "path": "discordChatStyle.discordPlayerMessageStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 44,
+          "default": "{\n    \"content\": \"`<{player}>` {message}\"\n}\n",
+          "comment": " The configuration settings below determine how messages sent from Minecraft to Discord will be formatted.\n The message format is specified in JSON format. You can remove the parameter from the configuration to get the default value\n For each format, you can use dynamic parameters specified in the comment above the parameter.\n Global parameters available for all styles listed below:\n {player_avatar_url} — link to the player's avatar (available wherever the {player} parameter is present)\n {x}, {y}, {z}, {dimension} — the player's coordinates and dimension name (available wherever the {player} parameter is present)\n {timestamp} — current number of seconds in the system. It's convenient to substitute when using Discord timestamps, for example: <t:{timestamp}:R>\n {datetime} — A string with the current date and time in the format \"2025-11-02T10:00:00.000Z\". May be useful for embed timestamps.\n You can read more about this configuration section and see examples here: https://github.com/denisnumb/discord-chat-mod/wiki/Discord-Chat-Customization\n \n Chat message from player\n Parameters: {player}, {message}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordPlayerMessageWebhookStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 45,
+          "default": "{\n    \"content\": \"{message}\"\n}\n",
+          "comment": " Chat message from player (if webhook mode is enabled) \n Parameters: {player}, {message}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordPlayerJoinedStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 46,
+          "default": "{\n    \"embed\": {\n        \"author\": {\n            \"name\": \"{player} {multiplayer.player.joined}\",\n            \"icon_url\": \"{player_avatar_url}\"\n        },\n        \"color\": \"#2ECC71\"\n    }\n}\n",
+          "comment": " Player joined the game\n Parameters: {player}, {multiplayer.player.joined}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordPlayerLeftStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 47,
+          "default": "{\n    \"embed\": {\n        \"author\": {\n            \"name\": \"{player} {multiplayer.player.left}\",\n            \"icon_url\": \"{player_avatar_url}\"\n        },\n        \"color\": \"#E74C3C\"\n    }\n}\n",
+          "comment": " Player left the game\n Parameters: {player}, {multiplayer.player.left}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordPlayerDeathCauseStyle",
+          "type": "string",
+          "section": "discordStyle",
+          "sourceOrder": 48,
+          "default": "{death_cause}",
+          "comment": " You can apply Markdown to individual components of the death message using the parameters below.\n They will ultimately be compiled into the {death_message} substitution parameter, which you can use to form the final message in Discord."
+        },
+        {
+          "path": "discordChatStyle.discordPlayerDeathNameStyle",
+          "type": "string",
+          "section": "discordStyle",
+          "sourceOrder": 49,
+          "default": "{player}",
+          "comment": null
+        },
+        {
+          "path": "discordChatStyle.discordPlayerDeathSecondEntityStyle",
+          "type": "string",
+          "section": "discordStyle",
+          "sourceOrder": 50,
+          "default": "{second_entity}",
+          "comment": null
+        },
+        {
+          "path": "discordChatStyle.discordPlayerDeathWeaponStyle",
+          "type": "string",
+          "section": "discordStyle",
+          "sourceOrder": 51,
+          "default": "{item}",
+          "comment": null
+        },
+        {
+          "path": "discordChatStyle.discordPlayerDeathMessageStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 52,
+          "default": "{\n    \"embed\": {\n        \"author\": {\n            \"name\": \"{death_message}\",\n            \"icon_url\": \"{player_avatar_url}\"\n        }\n    }\n}\n",
+          "comment": " Player death message (configure parameters above)\n Parameters: {player}, {death_message}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordPlayerAdvancementTaskStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 53,
+          "default": "{\n    \"embed\": {\n        \"title\": \"**{advancement}**\",\n        \"description\": \"{description}\",\n        \"color\": \"#F1C40F\",\n        \"author\": {\n            \"name\": \"{player} {chat.type.advancement.task}\",\n            \"icon_url\": \"{player_avatar_url}\"\n        },\n        \"thumbnail\": {\n            \"url\": \"{icon_url}\"\n        }\n    }\n}\n",
+          "comment": " Player has made the advancement\n Parameters: {player}, {chat.type.advancement.task}, {advancement}, {description}, {icon_url}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordPlayerAdvancementGoalStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 54,
+          "default": "{\n    \"embed\": {\n        \"title\": \"**{advancement}**\",\n        \"description\": \"{description}\",\n        \"color\": \"#F1C40F\",\n        \"author\": {\n            \"name\": \"{player} {chat.type.advancement.goal}\",\n            \"icon_url\": \"{player_avatar_url}\"\n        },\n        \"thumbnail\": {\n            \"url\": \"{icon_url}\"\n        }\n    }\n}\n",
+          "comment": " Player has reached the goal\n Parameters: {player}, {chat.type.advancement.goal}, {advancement}, {description}, {icon_url}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordPlayerAdvancementChallengeStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 55,
+          "default": "{\n    \"embed\": {\n        \"title\": \"**{advancement}**\",\n        \"description\": \"{description}\",\n        \"color\": \"#A700A7\",\n        \"author\": {\n            \"name\": \"{player} {chat.type.advancement.challenge}\",\n            \"icon_url\": \"{player_avatar_url}\"\n        },\n        \"thumbnail\": {\n            \"url\": \"{icon_url}\"\n        }\n    }\n}\n",
+          "comment": " Player has completed the challenge\n Parameters: {player}, {chat.type.advancement.challenge}, {advancement}, {description}, {icon_url}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordSayCommandStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 56,
+          "default": "{\n    \"content\": \"`[{player}]` {message}\"\n}\n",
+          "comment": " Chat message from player sent using /say command\n Parameters: {player}, {message}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordMeCommandStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 57,
+          "default": "{\n    \"content\": \"* {player} {message}\"\n}\n",
+          "comment": " Chat message from player sent using /me command\n Parameters: {player}, {message}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordMeCommandWebhookStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 58,
+          "default": "{\n    \"content\": \"> {message}\"\n}\n",
+          "comment": " Chat message from player sent using /me command (if webhook mode is enabled)\n Parameters: {player}, {message}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordTellrawCommandStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 59,
+          "default": "{\n    \"content\": \"{message}\"\n}\n",
+          "comment": " Chat message from send using /tellraw @a command\n Parameters: {message}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordCommandLogStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 60,
+          "default": "{\n    \"embed\": {\n        \"description\": \"`{command}`\",\n        \"color\": \"#F1C40F\",\n        \"author\": {\n            \"name\": \"{player}\",\n            \"icon_url\": \"{player_avatar_url}\"\n        },\n        \"timestamp\": \"{datetime}\"\n    }\n}\n",
+          "comment": " Command executed by a player above the configured permission level\n Parameters: {player}, {command}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordScreenshotMessageStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 61,
+          "default": "{\n    \"content\": \"`<{player}>`\"\n}\n",
+          "comment": " Screenshot from player\n Parameters: {player}, {screenshot_url}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordScreenshotMessageWebhookStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 62,
+          "default": "{\n    \"content\": \"\"\n}\n",
+          "comment": " Screenshot from player (if webhook mode is enabled)\n Parameters: {player}, {screenshot_url}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordServerStartedMessageStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 63,
+          "default": "{\n    \"embed\": {\n        \"description\": \"{discord_chat_mod.server.started} <t:{timestamp}:R>\",\n        \"color\": \"#2ECC71\"\n    }\n}\n",
+          "comment": " Server started message\n Parameters: {discord_chat_mod.server.started}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordLocalServerStartedMessageStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 64,
+          "default": "{\n    \"embed\": {\n        \"description\": \"{discord_chat_mod.server.local_started} <t:{timestamp}:R>\",\n        \"color\": \"#2ECC71\"\n    }\n}\n",
+          "comment": " Local server started message\n Parameters: {discord_chat_mod.server.local_started}, {server_port}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordServerClosedMessageStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 65,
+          "default": "{\n    \"embed\": {\n        \"description\": \"{discord_chat_mod.server.closed} <t:{timestamp}:R>\",\n        \"color\": \"#E74C3C\"\n    }\n}\n",
+          "comment": " Server closed message\n Parameters: {discord_chat_mod.server.closed}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordPinnedStatusMessageServerUnavailableStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 66,
+          "default": "{\n    \"embed\": {\n        \"description\": \"{discord_chat_mod.server.status.unavailable}\",\n        \"color\": \"#E74C3C\"\n    }\n}\n",
+          "comment": " Pinned server status message when server is unavailable\n Parameters: {discord_chat_mod.server.status.unavailable}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordPinnedStatusMessageServerAvailableStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 67,
+          "default": "{\n    \"embed\": {\n        \"description\": \"{discord_chat_mod.server.status.available}\",\n        \"color\": \"#1F8B4C\"\n    }\n}\n",
+          "comment": " Pinned server status message when server is available but there are no players\n Parameters: {discord_chat_mod.server.status.available}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordPinnedStatusMessagePlayerListDelimiter",
+          "type": "string",
+          "section": "discordStyle",
+          "sourceOrder": 68,
+          "default": "\n",
+          "comment": " The characters separating player nicknames in the {player_list} parameter for the pinned status message style"
+        },
+        {
+          "path": "discordChatStyle.discordPinnedStatusMessagePlayerListNicknameStyle",
+          "type": "string",
+          "section": "discordStyle",
+          "sourceOrder": 69,
+          "default": "{player}",
+          "comment": " Style of a single nickname in the {player_list} parameter of a pinned status message\n Parameters: {player}, {counter} — can be used to number players in order"
+        },
+        {
+          "path": "discordChatStyle.discordPinnedStatusMessageStyle",
+          "type": "json",
+          "section": "discordStyle",
+          "sourceOrder": 70,
+          "default": "{\n    \"embed\": {\n        \"title\": \"{discord_chat_mod.server.status.online_players}\",\n        \"description\": \"{player_list}\",\n        \"color\": \"#2ECC71\"\n    }\n}\n",
+          "comment": " Pinned server status message when there are players on the server\n Parameters: {discord_chat_mod.server.status.online_players}, {player_list}, {player_count}, {max_players}",
+          "constraints": {
+            "jsonRequiresKey": [
+              "content",
+              "embed"
+            ]
+          }
+        },
+        {
+          "path": "discordChatStyle.discordGuildForwardedMessageUserNameStyle",
+          "type": "string",
+          "section": "discordStyle",
+          "sourceOrder": 71,
+          "default": "{user} ({guild})",
+          "comment": " The username displayed in Discord when forwarding a message from another guild\n Parameters: {member}, {user}, {guild}"
+        }
+      ]
+    },
+    "client": {
+      "fileName": "discord_chat_mod-client.toml",
+      "nodes": [
+        {
+          "path": "emojifulCompatibility",
+          "type": "boolean",
+          "section": "client",
+          "sourceOrder": 0,
+          "default": false,
+          "comment": " Can be set to \"true\" for correct compatibility with the Emojiful mod. Enabling this option:\n 1) Disables Discord Chat Mod's emoji suggestions to avoid conflicts with Emojiful\n 2) Disables Discord Chat Mod's rendering of custom Discord Emoji\n 3) Convert emoji sent from Discord to their names. For example, \"😃\" will be converted to \":smiley:\""
+        },
+        {
+          "path": "maxChatHistory",
+          "type": "integer",
+          "section": "client",
+          "sourceOrder": 1,
+          "default": 500,
+          "comment": " Maximum number of messages in the chat.\n When the number of messages exceeds this value, old messages are automatically deleted.\n By default, this value is 100 in the vanilla game.\n Default: 500\n Range: > 20",
+          "constraints": {
+            "min": 20
+          }
+        }
+      ]
+    }
+  },
+  "itemSchemas": {
+    "guild": {
+      "nodes": [
+        {
+          "path": "guildId",
+          "type": "string",
+          "section": "guilds",
+          "sourceOrder": 0,
+          "default": "",
+          "comment": " The [[guilds]] section is used to define the main and additional channels within a specific discord guild.\n You can copy this section entirely and define another discord guild in the configuration.\n In the guildId field you must specify the identifier of the discord guild to which all the channels listed below belong."
+        },
+        {
+          "path": "defaultChannelId",
+          "type": "string",
+          "section": "guilds",
+          "sourceOrder": 1,
+          "default": "",
+          "comment": " Discord channel ID for messaging with MineCraft\n [!] Make sure the bot has access to the channel and all the permissions listed above."
+        },
+        {
+          "path": "serverLogsChannelId",
+          "type": "string",
+          "section": "guilds",
+          "sourceOrder": 2,
+          "default": "",
+          "comment": " Discord channel ID for logs from Minecraft Server console\n Leave blank if you don't want to send server logs to this guild."
+        },
+        {
+          "path": "enablePinnedStatusMessage",
+          "type": "boolean",
+          "section": "guilds",
+          "sourceOrder": 3,
+          "default": true,
+          "comment": " Create a pinned message with the current server status and player list"
+        },
+        {
+          "path": "enableSlashCommands",
+          "type": "boolean",
+          "section": "guilds",
+          "sourceOrder": 4,
+          "default": true,
+          "comment": " If true, slash commands will be enabled for this guild (/list, /uptime, /tps, /cmd)"
+        },
+        {
+          "path": "slashCommandPermissions.mode",
+          "type": "enum",
+          "section": "guilds",
+          "sourceOrder": 5,
+          "default": "merge",
+          "comment": " Determines how permissions are evaluated when user has multiple roles defined in the configuration.\n Available modes:\n   merge    — The permissions of all roles are evaluated in priority order.\n              If the highest-priority role does not explicitly allow or deny a command, the next role in the hierarchy is checked, and so on.\n              If no role defines a permission for a command, the command is denied.\n\n   top-role — The permissions of the highest-priority Discord role are used. Other roles are ignored.",
+          "enumValues": [
+            "merge",
+            "top-role"
+          ],
+          "constraints": {
+            "ci": true
+          }
+        },
+        {
+          "path": "slashCommandPermissions.allow",
+          "type": "list<string>",
+          "section": "guilds",
+          "sourceOrder": 6,
+          "default": [],
+          "comment": " List of /cmd server commands allowed for users who have no configured roles.\n Use [\"*\"] to allow all commands, or specify command names like [\"ban\", \"kick\"].\n Everything not listed here is denied automatically."
+        },
+        {
+          "path": "slashCommandPermissions.deny",
+          "type": "list<string>",
+          "section": "guilds",
+          "sourceOrder": 7,
+          "default": [],
+          "comment": " List of /cmd server commands explicitly denied for users who have no configured roles.\n Deny takes priority over allow. A command present in both lists will always be denied.\n In most cases this can be left empty, since unlisted commands are already denied.\n Deny is mainly useful to restrict command list when allow = [\"*\"]."
+        },
+        {
+          "path": "slashCommandPermissions.*",
+          "type": "map<table>",
+          "section": "guilds",
+          "sourceOrder": 8,
+          "keyLabel": "Role name or ID",
+          "itemSchemaRef": "#rolePerms",
+          "comment": null
+        },
+        {
+          "path": "channelOverrides.duplicateMessages",
+          "type": "boolean",
+          "section": "guilds",
+          "sourceOrder": 9,
+          "default": false,
+          "comment": " If true, messages will still be sent to the main channel, but will also be duplicated to the specified channels."
+        },
+        {
+          "path": "channelOverrides.pinnedStatusMessageChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 10,
+          "default": "",
+          "comment": " Overrides the default channel for pinned server status message. If empty, uses defaultChannelId.",
+          "constraints": {
+            "disableSentinel": null
+          }
+        },
+        {
+          "path": "channelOverrides.deathsChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 11,
+          "default": "",
+          "comment": " Overrides the default channel for player death messages. If empty, uses defaultChannelId.\n Specify \"-1\" to disable sending death messages to Discord",
+          "constraints": {
+            "disableSentinel": "-1"
+          }
+        },
+        {
+          "path": "channelOverrides.advancementsChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 12,
+          "default": "",
+          "comment": " Overrides the default channel for player advancement messages. If empty, uses defaultChannelId.\n Specify \"-1\" to disable sending player advancement messages to Discord",
+          "constraints": {
+            "disableSentinel": "-1"
+          }
+        },
+        {
+          "path": "channelOverrides.serverStartStopChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 13,
+          "default": "",
+          "comment": " Overrides the default channel for server started/closed messages. If empty, uses defaultChannelId.\n Specify \"-1\" to disable sending server started/closed messages to Discord",
+          "constraints": {
+            "disableSentinel": "-1"
+          }
+        },
+        {
+          "path": "channelOverrides.playerJoinLeaveChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 14,
+          "default": "",
+          "comment": " Overrides the default channel for player join/leave messages. If empty, uses defaultChannelId.\n Specify \"-1\" to disable sending player join/leave messages to Discord",
+          "constraints": {
+            "disableSentinel": "-1"
+          }
+        },
+        {
+          "path": "channelOverrides.playerChatMessagesChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 15,
+          "default": "",
+          "comment": " Overrides the default channel for messages from players in Minecraft chat. If empty, uses defaultChannelId.\n Specify \"-1\" to disable sending messages from Minecraft players chat to Discord",
+          "constraints": {
+            "disableSentinel": "-1"
+          }
+        },
+        {
+          "path": "channelOverrides.screenshotsChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 16,
+          "default": "",
+          "comment": " Overrides the default channel for screenshots sent from Minecraft. If empty, uses defaultChannelId.\n Specify \"-1\" to disable sending screenshots from Minecraft to Discord",
+          "constraints": {
+            "disableSentinel": "-1"
+          }
+        },
+        {
+          "path": "channelOverrides.tellrawChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 17,
+          "default": "",
+          "comment": " Overrides the default channel for messages sent using /tellraw @a command. If empty, uses defaultChannelId.\n Specify \"-1\" to disable sending messages sent using /tellraw @a command to Discord",
+          "constraints": {
+            "disableSentinel": "-1"
+          }
+        },
+        {
+          "path": "channelOverrides.sayChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 18,
+          "default": "",
+          "comment": " Overrides the default channel for messages sent using /say command. If empty, uses defaultChannelId.\n Specify \"-1\" to disable sending messages send using /say command to Discord",
+          "constraints": {
+            "disableSentinel": "-1"
+          }
+        },
+        {
+          "path": "channelOverrides.meChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 19,
+          "default": "",
+          "comment": " Overrides the default channel for messages sent using /me command. If empty, uses defaultChannelId.\n Specify \"-1\" to disable sending messages send using /me command to Discord",
+          "constraints": {
+            "disableSentinel": "-1"
+          }
+        },
+        {
+          "path": "channelOverrides.commandLogChannelId",
+          "type": "channel-id",
+          "section": "guilds",
+          "sourceOrder": 20,
+          "default": "",
+          "comment": " Overrides the default channel for logged player commands. If empty, uses defaultChannelId.\n Specify \"-1\" to disable sending command log messages to Discord",
+          "constraints": {
+            "disableSentinel": "-1"
+          }
+        }
+      ]
+    },
+    "rolePerms": {
+      "nodes": [
+        {
+          "path": "allow",
+          "type": "list<string>",
+          "section": "guilds",
+          "sourceOrder": 0,
+          "default": [],
+          "comment": " List of /cmd server commands allowed for this role."
+        },
+        {
+          "path": "deny",
+          "type": "list<string>",
+          "section": "guilds",
+          "sourceOrder": 1,
+          "default": [],
+          "comment": " List of /cmd server commands denied for this role."
+        }
+      ]
+    }
+  }
+}

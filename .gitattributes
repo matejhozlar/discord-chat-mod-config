@@ -1,0 +1,7 @@
+# Normalize all text to LF in the working tree on every platform. The extractor
+# and TOML golden emitter write LF, so without this an autocrlf Windows checkout
+# would convert the committed fixtures to CRLF and trip the line-ending-sensitive
+# crosscheck. Matches .editorconfig (end_of_line = lf).
+* text=auto eol=lf
+
+*.woff2 binary

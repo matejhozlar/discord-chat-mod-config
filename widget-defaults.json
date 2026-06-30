@@ -1,0 +1,24 @@
+{
+  "byType": {
+    "string": { "widget": "string" },
+    "integer": { "widget": "number" },
+    "boolean": { "widget": "switch" },
+    "enum": { "widget": "select" },
+    "list<string>": { "widget": "string-list" },
+    "json": { "widget": "json-style" },
+    "color": { "widget": "color" },
+    "channel-id": { "widget": "channel-id" },
+    "array<table>": { "widget": "guilds" },
+    "map<table>": { "widget": "role-permissions" }
+  },
+  "sections": {
+    "general": { "title": "General", "order": 0 },
+    "guilds": { "title": "Discord servers", "order": 1 },
+    "logs": { "title": "Logging", "order": 2 },
+    "webhook": { "title": "Webhook mode", "order": 3 },
+    "proxy": { "title": "Proxy", "order": 4 },
+    "minecraftStyle": { "title": "Minecraft chat style", "order": 5 },
+    "discordStyle": { "title": "Discord message style", "order": 6 },
+    "client": { "title": "Client", "order": 7 }
+  }
+}

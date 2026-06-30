@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-tsc
+coverage
+*.log
+.DS_Store
+
+# Local working scratch (mod clones, temp PR bodies)
+.mod-clone/
+tmp-pr-bodies/
+.vite

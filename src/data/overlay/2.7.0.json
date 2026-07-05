@@ -1,0 +1,411 @@
+{
+  "discordBotToken": {
+    "label": "Bot token",
+    "widget": "secret",
+    "secret": true,
+    "requiredToRun": true,
+    "placeholder": "Paste your Discord bot token",
+    "help": "Token from the Discord Developer Portal (your app > Bot > Reset Token). Enable all Privileged Gateway Intents and grant the bot the channel permissions listed in the config comment. Never share this token."
+  },
+  "modLocale": {
+    "label": "Mod language",
+    "widget": "locale",
+    "help": "Minecraft locale code used for mod-generated messages (player join/leave, deaths, advancements). 138 locales are available."
+  },
+  "utcOffsetHours": {
+    "label": "UTC offset (hours)",
+    "widget": "number-slider",
+    "help": "Your server's offset from UTC in hours, used to render timestamps in message styles. Range: -12 to 14."
+  },
+  "enableBotPresenceStatus": {
+    "label": "Bot presence status",
+    "help": "Show the current player count (e.g. \"Online: 3/20\") as the bot's Discord status. Turn off to hide the custom status entirely."
+  },
+  "mentionBots": {
+    "label": "Mention bots",
+    "help": "Include Discord bots in the @-autocomplete shown in Minecraft chat and resolve \"@botname\" in player messages into a mention."
+  },
+
+  "guilds": {
+    "label": "Discord servers",
+    "itemLabel": "Server",
+    "help": "Add one entry per Discord server (guild) the mod should bridge with."
+  },
+
+  "logsConfig.logDiscordMessages": {
+    "label": "Log Discord messages",
+    "help": "Write messages received from Discord to the server console."
+  },
+  "logsConfig.logDiscordErrorsToServerChat": {
+    "label": "Discord errors in chat",
+    "help": "Notify about internal Discord interaction errors in the in-game chat."
+  },
+  "logsConfig.discordErrorsChatPlayerSelector": {
+    "label": "Error recipients selector",
+    "placeholder": "@a",
+    "help": "Target selector for who sees Discord errors in chat. \"@a\" means all players; \"@a[tag=admin]\" limits it to tagged players."
+  },
+  "logsConfig.serverLogsToDiscordEnabled": {
+    "label": "Server logs to Discord",
+    "help": "Forward server console logs to Discord. Also set a server logs channel ID on the Discord server entry."
+  },
+  "logsConfig.serverLogsToDiscordLoggingLevel": {
+    "label": "Minimum log level",
+    "help": "Lowest log level that gets forwarded to Discord.",
+    "enumLabels": {
+      "INFO": "INFO (everything)",
+      "WARN": "WARN (warnings and errors)",
+      "ERROR": "ERROR (errors only)"
+    }
+  },
+  "logsConfig.serverLogsPattern": {
+    "label": "Server log pattern",
+    "help": "Log4j pattern for formatting forwarded logs. Placeholders: %d{HH:mm:ss} time, %t thread, %level level, %logger{1} class, %msg message, %n newline."
+  },
+  "logsConfig.commandLogEnabled": {
+    "label": "Command log",
+    "help": "Log commands executed by players to a Discord channel (the server's default channel unless overridden per guild)."
+  },
+  "logsConfig.commandLogMinPermissionLevel": {
+    "label": "Command log permission level",
+    "widget": "number-slider",
+    "help": "Only commands from players at or above this permission level are logged. 0 = all players, 2 = operators, 3 = admins, 4 = owners."
+  },
+  "logsConfig.commandLogIgnoredCommands": {
+    "label": "Ignored commands",
+    "placeholder": "Add a command and press Enter",
+    "help": "Root command names to skip, without the leading slash (case-insensitive). Example: msg, tell, w, help, list. Leave empty to log every command that passes the permission filter."
+  },
+
+  "webhookModeConfig.enableWebhookMode": {
+    "label": "Webhook mode",
+    "help": "Send server and player messages through a webhook so each player posts under their own name and avatar. Works only in regular channels (no threads) and requires the Manage Webhooks permission."
+  },
+  "webhookModeConfig.webhookServerName": {
+    "label": "Server display name",
+    "help": "Webhook name used when posting server messages."
+  },
+  "webhookModeConfig.webhookServerAvatarUrl": {
+    "label": "Server avatar URL",
+    "placeholder": "https://",
+    "help": "Avatar for server messages. Leave blank to use the connected bot's avatar."
+  },
+  "webhookModeConfig.enableSetAvatarUrlCommand": {
+    "label": "Allow /set_avatar_url",
+    "help": "Let players set a custom avatar with /set_avatar_url <url> (and remove it with /remove_avatar_url), overriding the player avatar URL below."
+  },
+  "webhookModeConfig.webhookPlayerAvatarUrl": {
+    "label": "Player avatar URL",
+    "tokens": ["<uuid>", "<name>", "<texture>"],
+    "help": "URL template for player avatars. <uuid>, <name> and <texture> are substituted per player; <texture> works with skin mods that write into the server-side profile."
+  },
+  "webhookModeConfig.webhookPlayerDefaultAvatarUrl": {
+    "label": "Fallback avatar URL",
+    "help": "Used when the player avatar URL above turns out to be invalid."
+  },
+
+  "discordProxyConfig.proxyHostname": {
+    "label": "Proxy hostname",
+    "help": "HTTP proxy host for connecting to Discord. Leave blank unless your server needs a proxy to reach Discord."
+  },
+  "discordProxyConfig.proxyPort": {
+    "label": "Proxy port",
+    "help": "Port of the HTTP proxy. Range: 0 to 65535."
+  },
+  "discordProxyConfig.proxyUser": {
+    "label": "Proxy username",
+    "help": "Leave blank if your proxy needs no authentication."
+  },
+  "discordProxyConfig.proxyPassword": {
+    "label": "Proxy password",
+    "widget": "secret",
+    "secret": true,
+    "requiredToRun": "conditional",
+    "requiredIf": "discordProxyConfig.proxyHostname != ''",
+    "help": "Leave blank if your proxy needs no authentication."
+  },
+
+  "minecraftChatStyle.enableMinecraftChatCustomization": {
+    "label": "Custom chat formatting",
+    "help": "Format game-chat messages with the styles below. Global placeholders work in every style: {HH}, {MM}, {SS} for time and {x}, {y}, {z}, {dimension} for position. Do not combine with other chat styling mods."
+  },
+  "minecraftChatStyle.minecraftChatLinkColor": {
+    "label": "Link color",
+    "help": "Color of clickable links in the game chat, as a #rrggbb hex color."
+  },
+  "minecraftChatStyle.minecraftDiscordMessagesStyle": {
+    "label": "Discord message",
+    "tokens": ["{guild}", "{member}", "{message}"],
+    "help": "How messages from Discord appear in game chat."
+  },
+  "minecraftChatStyle.minecraftPlayerMessageStyle": {
+    "label": "Player message",
+    "tokens": ["{player}", "{message}"],
+    "help": "Chat message from a player."
+  },
+  "minecraftChatStyle.minecraftPlayerJoinedStyle": {
+    "label": "Player joined",
+    "tokens": ["{player}", "{multiplayer.player.joined}"],
+    "help": "Shown when a player joins the game."
+  },
+  "minecraftChatStyle.minecraftPlayerLeftStyle": {
+    "label": "Player left",
+    "tokens": ["{player}", "{multiplayer.player.left}"],
+    "help": "Shown when a player leaves the game."
+  },
+  "minecraftChatStyle.minecraftPlayerDeathCauseStyle": {
+    "label": "Death message: cause",
+    "tokens": ["{death_cause}", "{player}", "{second_entity}", "{item}"],
+    "help": "Death messages are assembled from the four fragments below. This one styles the cause-of-death text."
+  },
+  "minecraftChatStyle.minecraftPlayerDeathNameStyle": {
+    "label": "Death message: player name",
+    "tokens": ["{player}"],
+    "help": "How the dying player's name renders inside the death message."
+  },
+  "minecraftChatStyle.minecraftPlayerDeathSecondEntityNameStyle": {
+    "label": "Death message: second entity",
+    "tokens": ["{second_entity}"],
+    "help": "How the other entity involved (the killer or projectile owner) renders inside the death message."
+  },
+  "minecraftChatStyle.minecraftPlayerDeathWeaponStyle": {
+    "label": "Death message: weapon",
+    "tokens": ["{item}"],
+    "help": "How the weapon or item renders inside the death message."
+  },
+  "minecraftChatStyle.minecraftPlayerAdvancementTaskStyle": {
+    "label": "Advancement: task",
+    "tokens": ["{player}", "{chat.type.advancement.task}", "{advancement}"],
+    "help": "Shown when a player completes an advancement task."
+  },
+  "minecraftChatStyle.minecraftPlayerAdvancementGoalStyle": {
+    "label": "Advancement: goal",
+    "tokens": ["{player}", "{chat.type.advancement.goal}", "{advancement}"],
+    "help": "Shown when a player reaches an advancement goal."
+  },
+  "minecraftChatStyle.minecraftPlayerAdvancementChallengeStyle": {
+    "label": "Advancement: challenge",
+    "tokens": [
+      "{player}",
+      "{chat.type.advancement.challenge}",
+      "{advancement}"
+    ],
+    "help": "Shown when a player completes an advancement challenge."
+  },
+  "minecraftChatStyle.minecraftTeamMessageSentStyle": {
+    "label": "Team message (sent)",
+    "tokens": ["{team}", "{player}", "{message}"],
+    "help": "Team chat message as seen by the sender."
+  },
+  "minecraftChatStyle.minecraftTeamMessageReceivedStyle": {
+    "label": "Team message (received)",
+    "tokens": ["{team}", "{player}", "{message}"],
+    "help": "Team chat message as seen by other team members."
+  },
+  "minecraftChatStyle.minecraftTellMessageSentStyle": {
+    "label": "Private message (sent)",
+    "tokens": [
+      "{commands.message.display.outgoing}",
+      "{receiver}",
+      "{message}"
+    ],
+    "help": "Whisper (/tell, /msg) as seen by the sender."
+  },
+  "minecraftChatStyle.minecraftTellMessageReceivedStyle": {
+    "label": "Private message (received)",
+    "tokens": ["{sender}", "{commands.message.display.incoming}", "{message}"],
+    "help": "Whisper (/tell, /msg) as seen by the recipient."
+  },
+  "minecraftChatStyle.minecraftSayCommandStyle": {
+    "label": "/say command",
+    "tokens": ["{player}", "{message}"],
+    "help": "Message broadcast with the /say command."
+  },
+  "minecraftChatStyle.minecraftMeCommandStyle": {
+    "label": "/me command",
+    "tokens": ["{player}", "{message}"],
+    "help": "Action message sent with the /me command."
+  },
+
+  "discordChatStyle.discordPlayerMessageStyle": {
+    "label": "Player message",
+    "tokens": ["{player}", "{message}"]
+  },
+  "discordChatStyle.discordPlayerMessageWebhookStyle": {
+    "label": "Player message (webhook)",
+    "tokens": ["{player}", "{message}"]
+  },
+  "discordChatStyle.discordPlayerJoinedStyle": {
+    "label": "Player joined",
+    "tokens": ["{player}", "{multiplayer.player.joined}"]
+  },
+  "discordChatStyle.discordPlayerLeftStyle": {
+    "label": "Player left",
+    "tokens": ["{player}", "{multiplayer.player.left}"]
+  },
+  "discordChatStyle.discordPlayerDeathCauseStyle": {
+    "label": "Death message: cause",
+    "tokens": ["{death_cause}", "{player}", "{second_entity}", "{item}"],
+    "help": "Death messages are assembled from the four fragments below into the {death_message} parameter used by the death message style."
+  },
+  "discordChatStyle.discordPlayerDeathNameStyle": {
+    "label": "Death message: player name",
+    "tokens": ["{player}"],
+    "help": "How the dying player's name renders inside {death_message}."
+  },
+  "discordChatStyle.discordPlayerDeathSecondEntityStyle": {
+    "label": "Death message: second entity",
+    "tokens": ["{second_entity}"],
+    "help": "How the other entity involved (the killer or projectile owner) renders inside {death_message}."
+  },
+  "discordChatStyle.discordPlayerDeathWeaponStyle": {
+    "label": "Death message: weapon",
+    "tokens": ["{item}"],
+    "help": "How the weapon or item renders inside {death_message}."
+  },
+  "discordChatStyle.discordPlayerDeathMessageStyle": {
+    "label": "Death message",
+    "tokens": ["{player}", "{death_message}"]
+  },
+  "discordChatStyle.discordPlayerAdvancementTaskStyle": {
+    "label": "Advancement: task",
+    "tokens": [
+      "{player}",
+      "{chat.type.advancement.task}",
+      "{advancement}",
+      "{description}",
+      "{icon_url}"
+    ]
+  },
+  "discordChatStyle.discordPlayerAdvancementGoalStyle": {
+    "label": "Advancement: goal",
+    "tokens": [
+      "{player}",
+      "{chat.type.advancement.goal}",
+      "{advancement}",
+      "{description}",
+      "{icon_url}"
+    ]
+  },
+  "discordChatStyle.discordPlayerAdvancementChallengeStyle": {
+    "label": "Advancement: challenge",
+    "tokens": [
+      "{player}",
+      "{chat.type.advancement.challenge}",
+      "{advancement}",
+      "{description}",
+      "{icon_url}"
+    ]
+  },
+  "discordChatStyle.discordSayCommandStyle": {
+    "label": "/say command",
+    "tokens": ["{player}", "{message}"]
+  },
+  "discordChatStyle.discordMeCommandStyle": {
+    "label": "/me command",
+    "tokens": ["{player}", "{message}"]
+  },
+  "discordChatStyle.discordMeCommandWebhookStyle": {
+    "label": "/me command (webhook)",
+    "tokens": ["{player}", "{message}"]
+  },
+  "discordChatStyle.discordTellrawCommandStyle": {
+    "label": "/tellraw command",
+    "tokens": ["{message}"]
+  },
+  "discordChatStyle.discordCommandLogStyle": {
+    "label": "Command log entry",
+    "tokens": ["{player}", "{command}"]
+  },
+  "discordChatStyle.discordScreenshotMessageStyle": {
+    "label": "Screenshot message",
+    "tokens": ["{player}", "{screenshot_url}"]
+  },
+  "discordChatStyle.discordScreenshotMessageWebhookStyle": {
+    "label": "Screenshot message (webhook)",
+    "tokens": ["{player}", "{screenshot_url}"]
+  },
+  "discordChatStyle.discordServerStartedMessageStyle": {
+    "label": "Server started",
+    "tokens": ["{discord_chat_mod.server.started}"]
+  },
+  "discordChatStyle.discordLocalServerStartedMessageStyle": {
+    "label": "LAN server started",
+    "tokens": ["{discord_chat_mod.server.local_started}", "{server_port}"]
+  },
+  "discordChatStyle.discordServerClosedMessageStyle": {
+    "label": "Server stopped",
+    "tokens": ["{discord_chat_mod.server.closed}"]
+  },
+  "discordChatStyle.discordPinnedStatusMessageServerUnavailableStyle": {
+    "label": "Status: server offline",
+    "tokens": ["{discord_chat_mod.server.status.unavailable}"]
+  },
+  "discordChatStyle.discordPinnedStatusMessageServerAvailableStyle": {
+    "label": "Status: server online",
+    "tokens": ["{discord_chat_mod.server.status.available}"]
+  },
+  "discordChatStyle.discordPinnedStatusMessagePlayerListDelimiter": {
+    "label": "Player list delimiter",
+    "help": "Separator between player names in the pinned status message. The default is a newline character."
+  },
+  "discordChatStyle.discordPinnedStatusMessagePlayerListNicknameStyle": {
+    "label": "Player list nickname",
+    "tokens": ["{player}", "{counter}"],
+    "help": "How each player's name renders in the pinned status message. {counter} numbers players in order."
+  },
+  "discordChatStyle.discordPinnedStatusMessageStyle": {
+    "label": "Pinned status message",
+    "tokens": [
+      "{discord_chat_mod.server.status.online_players}",
+      "{player_list}",
+      "{player_count}",
+      "{max_players}"
+    ]
+  },
+  "discordChatStyle.discordGuildForwardedMessageUserNameStyle": {
+    "label": "Forwarded message author",
+    "tokens": ["{member}", "{user}", "{guild}"],
+    "help": "Author line for messages forwarded from another Discord server."
+  },
+
+  "emojifulCompatibility": {
+    "label": "Emojiful compatibility",
+    "help": "Enable when the Emojiful mod is installed: turns off this mod's emoji suggestions and custom emoji rendering, and converts Discord emoji to their :names:."
+  },
+  "maxChatHistory": {
+    "label": "Max chat history",
+    "help": "Maximum number of chat messages kept on the client before old ones are deleted. Vanilla keeps 100. Minimum: 20."
+  },
+
+  "guild.guildId": {
+    "label": "Discord server (guild) ID",
+    "requiredToRun": true,
+    "help": "Right-click your server in Discord and choose Copy Server ID (enable Developer Mode first)."
+  },
+  "guild.defaultChannelId": {
+    "label": "Default channel ID",
+    "requiredToRun": true,
+    "help": "Channel where messages post unless a category override says otherwise."
+  },
+  "guild.serverLogsChannelId": {
+    "label": "Server logs channel ID",
+    "help": "Channel for server console logs. Leave blank if this server should not receive logs."
+  },
+  "guild.enablePinnedStatusMessage": {
+    "label": "Pinned status message",
+    "help": "Maintain a pinned message with the current server status and player list."
+  },
+  "guild.enableSlashCommands": {
+    "label": "Slash commands",
+    "help": "Enable /list, /uptime, /tps and /cmd for this server."
+  },
+  "guild.slashCommandPermissions.mode": {
+    "label": "Permission mode",
+    "enumLabels": {
+      "merge": "merge (combine all roles)",
+      "top-role": "top-role (highest role wins)"
+    },
+    "help": "How permissions are evaluated when a user has multiple configured roles."
+  }
+}

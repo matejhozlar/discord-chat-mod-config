@@ -166,11 +166,12 @@ describe("committed schema artifact", () => {
     readFileSync(join(REPO_ROOT, "src/data/schema/2.7.0.json"), "utf8"),
   ) as BaseSchema;
 
-  it("ships the full 138-locale enum", () => {
-    expect(
-      committed.files.common.nodes.find((n) => n.path === "modLocale")
-        ?.enumValues,
-    ).toHaveLength(138);
+  it("ships the full 139-locale enum, including the built-in en_us", () => {
+    const enumValues = committed.files.common.nodes.find(
+      (n) => n.path === "modLocale",
+    )?.enumValues;
+    expect(enumValues).toHaveLength(139);
+    expect(enumValues).toContain("en_us");
   });
 
   it("matches the extractor output (modulo the locales dir)", () => {

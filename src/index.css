@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@createrington/ui/styles/theme.css";
+
+/* Self-hosted variable fonts (latin subset), preloaded in index.html, so the
+   UI/mono faces are same-origin and ready before paint (no swap reflow). */
+@font-face {
+  font-family: "Geist";
+  src: url("/assets/fonts/geist-variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono-variable-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Minecraft (button face). @createrington/ui's theme.css also defines this from
+   a bundled, hash-named asset that can't be preloaded; these redeclare it from a
+   stable path so index.html can preload it. Declared after the theme import so
+   they win. */
+@font-face {
+  font-family: "Minecraft";
+  src: url("/assets/fonts/MinecraftRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Minecraft";
+  src: url("/assets/fonts/MinecraftBold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

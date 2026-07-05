@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="preload"
+      href="/assets/fonts/geist-variable-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/jetbrains-mono-variable-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/MinecraftRegular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>Discord Chat Mod Config Builder</title>
+    <meta
+      name="description"
+      content="Build a valid Discord Chat Mod config without hand-editing TOML. Versioned by mod release, with live preview and import/export."
+    />
+    <meta name="theme-color" content="#0f0f13" />
+
+    <!-- TODO(deploy): set absolute OG/Twitter URLs once the subdomain is final.
+         Crawlers do not run JS, so these must be static and absolute. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Discord Chat Mod Config Builder" />
+    <meta property="og:title" content="Discord Chat Mod Config Builder" />
+    <meta
+      property="og:description"
+      content="Build a valid Discord Chat Mod config without hand-editing TOML."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

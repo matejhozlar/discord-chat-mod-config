@@ -105,3 +105,146 @@ describe("config reducer", () => {
     expect(next.client["maxChatHistory"]).toBe(500);
   });
 });
+
+describe("guild array reducer", () => {
+  it("adds a default guild without the ExampleRole", () => {
+    const state = defaultConfigState(model);
+    const next = reducer(state, { type: "add-guild" });
+    expect(next.guilds).toHaveLength(2);
+    expect(next.guilds[1]?.roles).toEqual([]);
+    expect(next.guilds[1]?.values["slashCommandPermissions.mode"]).toBe(
+      "merge",
+    );
+    expect(state.guilds).toHaveLength(1);
+  });
+
+  it("removes a guild by index", () => {
+    let state = defaultConfigState(model);
+    state = reducer(state, { type: "add-guild" });
+    state = reducer(state, {
+      type: "set-guild-leaf",
+      index: 1,
+      path: "guildId",
+      value: "222",
+    });
+    const next = reducer(state, { type: "remove-guild", index: 0 });
+    expect(next.guilds).toHaveLength(1);
+    expect(next.guilds[0]?.values["guildId"]).toBe("222");
+  });
+
+  it("reorders guilds and ignores out-of-range moves", () => {
+    let state = defaultConfigState(model);
+    state = reducer(state, { type: "add-guild" });
+    state = reducer(state, { type: "add-guild" });
+    for (const [index, id] of ["a", "b", "c"].entries()) {
+      state = reducer(state, {
+        type: "set-guild-leaf",
+        index,
+        path: "guildId",
+        value: id,
+      });
+    }
+    const moved = reducer(state, { type: "move-guild", from: 2, to: 0 });
+    expect(moved.guilds.map((guild) => guild.values["guildId"])).toEqual([
+      "c",
+      "a",
+      "b",
+    ]);
+    expect(reducer(state, { type: "move-guild", from: 0, to: 3 })).toBe(state);
+    expect(reducer(state, { type: "move-guild", from: 1, to: 1 })).toBe(state);
+  });
+
+  it("duplicates a guild as a deep copy", () => {
+    let state = defaultConfigState(model);
+    state = reducer(state, {
+      type: "set-guild-leaf",
+      index: 0,
+      path: "slashCommandPermissions.allow",
+      value: ["tp"],
+    });
+    state = reducer(state, { type: "duplicate-guild", index: 0 });
+    expect(state.guilds).toHaveLength(2);
+    expect(state.guilds[1]?.values["slashCommandPermissions.allow"]).toEqual([
+      "tp",
+    ]);
+    expect(state.guilds[1]?.roles).toEqual(state.guilds[0]?.roles);
+
+    const renamed = reducer(state, {
+      type: "update-role",
+      guildIndex: 1,
+      roleIndex: 0,
+      role: { name: "Renamed", allow: ["ban"] },
+    });
+    expect(renamed.guilds[1]?.roles[0]).toEqual({
+      name: "Renamed",
+      allow: ["ban"],
+      deny: [],
+    });
+    expect(renamed.guilds[0]?.roles[0]?.name).toBe("ExampleRole");
+    expect(renamed.guilds[0]?.roles[0]?.allow).toEqual([]);
+  });
+
+  it("sets guild leaves immutably and keeps identity on no-op", () => {
+    const state = defaultConfigState(model);
+    const next = reducer(state, {
+      type: "set-guild-leaf",
+      index: 0,
+      path: "channelOverrides.deathsChannelId",
+      value: "-1",
+    });
+    expect(next.guilds[0]?.values["channelOverrides.deathsChannelId"]).toBe(
+      "-1",
+    );
+    expect(state.guilds[0]?.values["channelOverrides.deathsChannelId"]).toBe(
+      "",
+    );
+    expect(
+      reducer(state, {
+        type: "set-guild-leaf",
+        index: 0,
+        path: "guildId",
+        value: "",
+      }),
+    ).toBe(state);
+    expect(
+      reducer(state, {
+        type: "set-guild-leaf",
+        index: 5,
+        path: "guildId",
+        value: "x",
+      }),
+    ).toBe(state);
+  });
+
+  it("adds, updates, and removes roles", () => {
+    let state = defaultConfigState(model);
+    state = reducer(state, { type: "add-role", guildIndex: 0 });
+    expect(state.guilds[0]?.roles).toHaveLength(2);
+    expect(state.guilds[0]?.roles[1]).toEqual({
+      name: "",
+      allow: [],
+      deny: [],
+    });
+
+    state = reducer(state, {
+      type: "update-role",
+      guildIndex: 0,
+      roleIndex: 1,
+      role: { name: "Mods", deny: ["stop"] },
+    });
+    expect(state.guilds[0]?.roles[1]).toEqual({
+      name: "Mods",
+      allow: [],
+      deny: ["stop"],
+    });
+
+    state = reducer(state, {
+      type: "remove-role",
+      guildIndex: 0,
+      roleIndex: 0,
+    });
+    expect(state.guilds[0]?.roles).toEqual([
+      { name: "Mods", allow: [], deny: ["stop"] },
+    ]);
+  });
+});

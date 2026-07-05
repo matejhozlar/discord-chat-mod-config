@@ -3,10 +3,6 @@ import { Navigate, useParams } from "react-router-dom";
 import {
   Badge,
   Button,
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -14,12 +10,13 @@ import {
 
 import { LATEST_VERSION, isKnownVersion, type Version } from "@/lib/versions";
 import { getConfigModel } from "@/data/registry";
-import type { ConfigModel, SectionModel } from "@/lib/model-types";
+import type { ConfigModel } from "@/lib/model-types";
 import { buildZodSchemas, validateLeaves } from "@/lib/build-zod";
 import { useConfigStore } from "@/lib/use-config-store";
-import { ConfigSection, sectionAnchorId } from "@/components/config-section";
+import { ConfigSection } from "@/components/config-section";
 import { SectionNav } from "@/components/section-nav";
 import { LiveTomlPreview } from "@/components/live-toml-preview";
+import { GuildsWidget } from "@/widgets/guilds-widget";
 
 const SECTION_INTROS: Record<string, string> = {
   general: "Bot connection and top-level behavior.",
@@ -30,29 +27,6 @@ const SECTION_INTROS: Record<string, string> = {
   discordStyle: "How game events look when posted to Discord.",
   client: "Options for players' game clients (discord_chat_mod-client.toml).",
 };
-
-/** Placeholder seam: the guilds editor (dynamic array widget) lands in Phase 3. */
-function GuildsSectionPlaceholder({
-  section,
-}: {
-  section: SectionModel;
-}): ReactElement {
-  return (
-    <Card id={sectionAnchorId(section.id)} className="scroll-mt-24">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          {section.title}
-          <Badge variant="outline">Editable in Phase 3</Badge>
-        </CardTitle>
-        <CardDescription>
-          One entry per Discord server the mod bridges to, with per-server
-          channel overrides and slash-command role permissions. The preview
-          includes one default server entry for now.
-        </CardDescription>
-      </CardHeader>
-    </Card>
-  );
-}
 
 function BuilderContent({ model }: { model: ConfigModel }): ReactElement {
   const { state, actions } = useConfigStore(model);
@@ -80,7 +54,14 @@ function BuilderContent({ model }: { model: ConfigModel }): ReactElement {
         <div className="min-w-0 flex-1 space-y-6">
           {model.sections.map((section) =>
             section.nodes.some((node) => node.type === "array<table>") ? (
-              <GuildsSectionPlaceholder key={section.id} section={section} />
+              <GuildsWidget
+                key={section.id}
+                section={section}
+                model={model}
+                guilds={state.guilds}
+                issues={issues.guilds}
+                actions={actions}
+              />
             ) : (
               <ConfigSection
                 key={section.id}

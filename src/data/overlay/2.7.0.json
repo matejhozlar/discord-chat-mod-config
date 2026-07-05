@@ -407,5 +407,78 @@
       "top-role": "top-role (highest role wins)"
     },
     "help": "How permissions are evaluated when a user has multiple configured roles."
+  },
+  "guild.slashCommandPermissions.allow": {
+    "label": "Default allowed commands",
+    "placeholder": "Add a command and press Enter",
+    "help": "/cmd server commands allowed for users with no configured roles. Use * to allow everything; anything not listed is denied."
+  },
+  "guild.slashCommandPermissions.deny": {
+    "label": "Default denied commands",
+    "placeholder": "Add a command and press Enter",
+    "help": "/cmd server commands explicitly denied for users with no configured roles. Deny wins over allow; mainly useful to restrict the list when allow is *."
+  },
+  "guild.slashCommandPermissions.*": {
+    "label": "Role permissions",
+    "itemLabel": "Role",
+    "help": "Per-role allow/deny lists for /cmd, keyed by Discord role name or ID. Higher-priority roles are checked first in merge mode."
+  },
+  "guild.channelOverrides.duplicateMessages": {
+    "label": "Duplicate messages",
+    "help": "Keep sending to the default channel and also copy messages to the override channels below."
+  },
+  "guild.channelOverrides.pinnedStatusMessageChannelId": {
+    "label": "Pinned status message",
+    "help": "Channel for the pinned server-status message. Controlled by the pinned status message toggle above."
+  },
+  "guild.channelOverrides.deathsChannelId": {
+    "label": "Deaths",
+    "help": "Channel for player death messages."
+  },
+  "guild.channelOverrides.advancementsChannelId": {
+    "label": "Advancements",
+    "help": "Channel for player advancement messages."
+  },
+  "guild.channelOverrides.serverStartStopChannelId": {
+    "label": "Server start/stop",
+    "help": "Channel for server started/closed messages."
+  },
+  "guild.channelOverrides.playerJoinLeaveChannelId": {
+    "label": "Player join/leave",
+    "help": "Channel for player join/leave messages."
+  },
+  "guild.channelOverrides.playerChatMessagesChannelId": {
+    "label": "Player chat messages",
+    "help": "Channel for messages players type in Minecraft chat."
+  },
+  "guild.channelOverrides.screenshotsChannelId": {
+    "label": "Screenshots",
+    "help": "Channel for screenshots sent from Minecraft."
+  },
+  "guild.channelOverrides.tellrawChannelId": {
+    "label": "/tellraw messages",
+    "help": "Channel for messages sent with /tellraw @a."
+  },
+  "guild.channelOverrides.sayChannelId": {
+    "label": "/say messages",
+    "help": "Channel for messages sent with /say."
+  },
+  "guild.channelOverrides.meChannelId": {
+    "label": "/me messages",
+    "help": "Channel for messages sent with /me."
+  },
+  "guild.channelOverrides.commandLogChannelId": {
+    "label": "Command log",
+    "help": "Channel for logged player commands."
+  },
+  "rolePerms.allow": {
+    "label": "Allowed commands",
+    "placeholder": "Add a command and press Enter",
+    "help": "/cmd server commands allowed for this role."
+  },
+  "rolePerms.deny": {
+    "label": "Denied commands",
+    "placeholder": "Add a command and press Enter",
+    "help": "/cmd server commands denied for this role. Deny wins over allow."
   }
 }

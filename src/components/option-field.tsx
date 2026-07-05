@@ -19,12 +19,15 @@ import { EnumWidget } from "@/widgets/enum-widget";
 import { LocaleWidget } from "@/widgets/locale-widget";
 import { StringListWidget } from "@/widgets/string-list-widget";
 import { ColorWidget } from "@/widgets/color-widget";
+import { ChannelIdWidget } from "@/widgets/channel-id-widget";
 
 export interface OptionFieldProps {
   node: MergedNode;
   value: LeafValue;
   errors: string[];
   onChange: (value: LeafValue) => void;
+  /** Disambiguates input ids when the same node renders repeatedly (guild cards). */
+  idPrefix?: string;
 }
 
 function asString(value: LeafValue): string {
@@ -105,6 +108,14 @@ function control(
       return (
         <SecretWidget {...common} value={asString(value)} onChange={onChange} />
       );
+    case "channel-id":
+      return (
+        <ChannelIdWidget
+          {...common}
+          value={asString(value)}
+          onChange={onChange}
+        />
+      );
     case "json-style":
     case "discord-embed":
       return <JsonStyleStub value={asString(value)} />;
@@ -120,8 +131,9 @@ export function OptionField({
   value,
   errors,
   onChange,
+  idPrefix = "",
 }: OptionFieldProps): ReactElement {
-  const id = `field-${node.path}`;
+  const id = `field-${idPrefix}${node.path}`;
   const invalid = errors.length > 0;
   const description = node.help ?? node.comment ?? undefined;
   const horizontal = node.widget === "switch";

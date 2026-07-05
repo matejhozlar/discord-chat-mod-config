@@ -52,11 +52,37 @@ describe("buildConfigModel", () => {
     expect(nodeByPath(common, "discordBotToken")?.help).toContain(
       "Developer Portal",
     );
-    const unannotated = nodeByPath(
-      model.itemSchemas.guild,
-      "channelOverrides.deathsChannelId",
+    expect(
+      nodeByPath(model.itemSchemas.guild, "channelOverrides.deathsChannelId")
+        ?.label,
+    ).toBe("Deaths");
+    const unannotated = buildConfigModel(
+      {
+        modVersion: "0.0.0",
+        minecraftVersions: [],
+        files: {
+          common: {
+            fileName: "common.toml",
+            nodes: [
+              {
+                path: "someBrandNewOption",
+                type: "string",
+                section: "general",
+                sourceOrder: 0,
+                default: "",
+              },
+            ],
+          },
+          client: { fileName: "client.toml", nodes: [] },
+        },
+        itemSchemas: { guild: { nodes: [] }, rolePerms: { nodes: [] } },
+      },
+      widgetDefaults,
+      {},
     );
-    expect(unannotated?.label).toBe("Deaths channel id");
+    expect(
+      nodeByPath(unannotated.files.common.nodes, "someBrandNewOption")?.label,
+    ).toBe("Some brand new option");
   });
 
   it("propagates secret flags from the overlay", () => {

@@ -82,3 +82,20 @@ export function defaultConfigState(model: ConfigModel): ConfigState {
     guilds: [defaultGuildState(model, { withExampleRole: true })],
   };
 }
+
+/** Deep copy for duplicate-guild: list values and role arrays must not be shared. */
+export function cloneGuildState(guild: GuildState): GuildState {
+  return {
+    values: Object.fromEntries(
+      Object.entries(guild.values).map(([path, value]) => [
+        path,
+        cloneValue(value),
+      ]),
+    ),
+    roles: guild.roles.map((role) => ({
+      name: role.name,
+      allow: [...role.allow],
+      deny: [...role.deny],
+    })),
+  };
+}

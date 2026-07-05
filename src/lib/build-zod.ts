@@ -1,7 +1,11 @@
 import { z } from "zod";
 
 import type { ConfigModel, MergedNode } from "@/lib/model-types";
-import type { ConfigState, RolePermsState } from "@/lib/config-state";
+import type {
+  ConfigState,
+  GuildState,
+  RolePermsState,
+} from "@/lib/config-state";
 import { leafNodes } from "@/lib/schema-model";
 
 /**
@@ -109,6 +113,27 @@ function integerSchema(node: MergedNode): z.ZodType<number> {
   return schema;
 }
 
+/**
+ * Channel-override keys: empty inherits defaultChannelId, the disable sentinel
+ * (where the schema captured one; pinnedStatusMessageChannelId has none) turns
+ * the category off, anything else must look like a Discord channel ID. Java
+ * accepts any string here, but a non-numeric ID can never work at runtime, so
+ * the builder flags it.
+ */
+function channelIdSchema(node: MergedNode): z.ZodType<string> {
+  const sentinel = node.constraints?.disableSentinel ?? null;
+  const message =
+    sentinel !== null
+      ? `Must be a numeric channel ID, empty to inherit, or ${sentinel} to disable`
+      : "Must be a numeric channel ID or empty to inherit";
+  return z
+    .string()
+    .refine(
+      (value) => value === "" || value === sentinel || /^\d+$/.test(value),
+      message,
+    );
+}
+
 export function leafSchema(node: MergedNode): z.ZodType {
   switch (node.type) {
     case "integer":
@@ -125,8 +150,9 @@ export function leafSchema(node: MergedNode): z.ZodType {
       );
     case "color":
       return colorSchema();
-    case "string":
     case "channel-id":
+      return channelIdSchema(node);
+    case "string":
       return z.string();
     default:
       return z.string();
@@ -199,9 +225,16 @@ export function buildZodSchemas(model: ConfigModel): ConfigZodSchemas {
   return { common, client, guild, rolePerms, state };
 }
 
+/** Validation messages for one guild: its leaves by path, role issues by index. */
+export interface GuildIssues {
+  values: Record<string, string[]>;
+  roles: Record<number, string[]>;
+}
+
 export interface LeafIssues {
   common: Record<string, string[]>;
   client: Record<string, string[]>;
+  guilds: GuildIssues[];
   errorCount: number;
 }
 
@@ -219,15 +252,47 @@ function collectIssues(
   return issues;
 }
 
-/** Per-field validation messages for the flat leaf records, keyed by path. */
+function collectGuildIssues(
+  schema: z.ZodObject,
+  guild: GuildState,
+): GuildIssues {
+  const result = schema.safeParse(guild);
+  const issues: GuildIssues = { values: {}, roles: {} };
+  if (result.success) return issues;
+  for (const issue of result.error.issues) {
+    const [root, key] = issue.path;
+    if (root === "values") {
+      const path = String(key ?? "");
+      (issues.values[path] ??= []).push(issue.message);
+    } else if (root === "roles") {
+      const index = Number(key ?? -1);
+      (issues.roles[index] ??= []).push(issue.message);
+    }
+  }
+  return issues;
+}
+
+function countRecord(record: Record<string | number, string[]>): number {
+  return Object.values(record).reduce((sum, list) => sum + list.length, 0);
+}
+
+/** Per-field validation messages for the whole state, keyed by path/index. */
 export function validateLeaves(
   schemas: ConfigZodSchemas,
   state: ConfigState,
 ): LeafIssues {
   const common = collectIssues(schemas.common, state.common);
   const client = collectIssues(schemas.client, state.client);
+  const guilds = state.guilds.map((guild) =>
+    collectGuildIssues(schemas.guild, guild),
+  );
   const errorCount =
-    Object.values(common).reduce((sum, list) => sum + list.length, 0) +
-    Object.values(client).reduce((sum, list) => sum + list.length, 0);
-  return { common, client, errorCount };
+    countRecord(common) +
+    countRecord(client) +
+    guilds.reduce(
+      (sum, guild) =>
+        sum + countRecord(guild.values) + countRecord(guild.roles),
+      0,
+    );
+  return { common, client, guilds, errorCount };
 }

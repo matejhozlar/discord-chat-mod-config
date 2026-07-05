@@ -95,3 +95,48 @@ describe("serializeToml", () => {
     expect(none).toContain("[logsConfig]");
   });
 });
+
+describe("dynamic structure serialization", () => {
+  it("keeps guilds in array order with their own values", () => {
+    const state = defaultConfigState(model);
+    const second = defaultGuildState(model);
+    second.values["guildId"] = "222";
+    state.guilds[0]!.values["guildId"] = "111";
+    state.guilds.push(second);
+
+    const common = serializeCommonToml(model, state);
+    const first = common.indexOf('guildId = "111"');
+    const next = common.indexOf('guildId = "222"');
+    expect(first).toBeGreaterThan(-1);
+    expect(next).toBeGreaterThan(first);
+
+    state.guilds.reverse();
+    const reordered = serializeCommonToml(model, state);
+    expect(reordered.indexOf('guildId = "222"')).toBeLessThan(
+      reordered.indexOf('guildId = "111"'),
+    );
+  });
+
+  it("emits renamed role subtables with their lists", () => {
+    const state = defaultConfigState(model);
+    state.guilds[0]!.roles = [
+      { name: "Moderators", allow: ["kick", "ban"], deny: ["stop"] },
+    ];
+    const common = serializeCommonToml(model, state);
+    expect(common).not.toContain("ExampleRole");
+    expect(common).toContain("    [guilds.slashCommandPermissions.Moderators]");
+    expect(common).toContain('    allow = ["kick", "ban"]');
+    expect(common).toContain('    deny = ["stop"]');
+  });
+
+  it("emits the disable sentinel for channel overrides", () => {
+    const state = defaultConfigState(model);
+    state.guilds[0]!.values["channelOverrides.deathsChannelId"] = "-1";
+    state.guilds[0]!.values["channelOverrides.sayChannelId"] =
+      "123456789012345678";
+    const common = serializeCommonToml(model, state);
+    expect(common).toContain('  deathsChannelId = "-1"');
+    expect(common).toContain('  sayChannelId = "123456789012345678"');
+    expect(common).toContain('  pinnedStatusMessageChannelId = ""');
+  });
+});

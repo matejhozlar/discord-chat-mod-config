@@ -170,9 +170,16 @@ export interface ConfigStore {
   actions: ConfigStoreActions;
 }
 
-export function useConfigStore(model: ConfigModel): ConfigStore {
+export function useConfigStore(
+  model: ConfigModel,
+  initialState?: ConfigState,
+): ConfigStore {
   const reducer = useMemo(() => createConfigReducer(model), [model]);
-  const [state, dispatch] = useReducer(reducer, model, defaultConfigState);
+  const [state, dispatch] = useReducer(
+    reducer,
+    model,
+    (m) => initialState ?? defaultConfigState(m),
+  );
 
   const actions = useMemo<ConfigStoreActions>(
     () => ({

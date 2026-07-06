@@ -22,6 +22,11 @@ export interface SerializeOptions {
    * Download use the real values.
    */
   maskSecrets?: boolean;
+  /**
+   * Emit secret fields as empty strings. Exports use this by default so a
+   * shared file never carries a token unless the user explicitly opts in.
+   */
+  blankSecrets?: boolean;
 }
 
 export const SECRET_MASK = "••••••••";
@@ -63,13 +68,9 @@ function resolveValue(
   options: SerializeOptions,
 ): LeafValue {
   const value = values[node.path] ?? defaultLeafValue(node);
-  if (
-    options.maskSecrets === true &&
-    node.secret &&
-    typeof value === "string" &&
-    value !== ""
-  ) {
-    return SECRET_MASK;
+  if (node.secret && typeof value === "string" && value !== "") {
+    if (options.blankSecrets === true) return "";
+    if (options.maskSecrets === true) return SECRET_MASK;
   }
   return value;
 }

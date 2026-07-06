@@ -7,6 +7,7 @@ import type {
   RolePermsState,
 } from "@/lib/config-state";
 import { leafNodes } from "@/lib/schema-model";
+import { jsonStyleIssues } from "@/lib/json-style";
 
 /**
  * Turns the merged runtime model into zod schemas mirroring the mod's own Java
@@ -55,35 +56,10 @@ function colorSchema(): z.ZodType<string> {
     );
 }
 
-/**
- * Mirrors DiscordChatStyleConfig.validateJsonValue: blank falls back to the
- * default (valid), otherwise the value must parse as a JSON object containing
- * a "content" or "embed" key.
- */
 function jsonStyleSchema(requiredKeys: string[]): z.ZodType<string> {
-  const keyList = requiredKeys.map((key) => `"${key}"`).join(" or ");
   return z.string().superRefine((value, ctx) => {
-    if (value.trim() === "") return;
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(value);
-    } catch {
-      ctx.addIssue({ code: "custom", message: "Must be valid JSON" });
-      return;
-    }
-    if (
-      typeof parsed !== "object" ||
-      parsed === null ||
-      Array.isArray(parsed)
-    ) {
-      ctx.addIssue({ code: "custom", message: "Must be a JSON object" });
-      return;
-    }
-    if (!requiredKeys.some((key) => key in parsed)) {
-      ctx.addIssue({
-        code: "custom",
-        message: `Must contain a ${keyList} key`,
-      });
+    for (const message of jsonStyleIssues(value, requiredKeys)) {
+      ctx.addIssue({ code: "custom", message });
     }
   });
 }

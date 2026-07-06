@@ -24,16 +24,19 @@
   "dependencies": {
     "@createrington/icons": "^0.3.4",
     "@createrington/ui": "^0.9.0",
+    "fflate": "^0.8.3",
     "lucide-react": "^0.563.0",
     "motion": "^12.40.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.1.1",
+    "smol-toml": "^1.7.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
     "@tailwindcss/vite": "^4.1.17",
+    "@testing-library/react": "^16.3.2",
     "@types/node": "^22.10.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
@@ -42,6 +45,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
     "globals": "^16.5.0",
+    "jsdom": "^29.1.1",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.1.17",
     "tree-sitter-wasms": "^0.1.11",

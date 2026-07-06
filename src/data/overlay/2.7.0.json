@@ -110,6 +110,8 @@
   },
   "discordProxyConfig.proxyPort": {
     "label": "Proxy port",
+    "requiredToRun": "conditional",
+    "requiredIf": "discordProxyConfig.proxyHostname != ''",
     "help": "Port of the HTTP proxy. Range: 0 to 65535."
   },
   "discordProxyConfig.proxyUser": {
@@ -390,6 +392,8 @@
   },
   "guild.serverLogsChannelId": {
     "label": "Server logs channel ID",
+    "requiredToRun": "conditional",
+    "requiredIf": "logsConfig.serverLogsToDiscordEnabled = true",
     "help": "Channel for server console logs. Leave blank if this server should not receive logs."
   },
   "guild.enablePinnedStatusMessage": {

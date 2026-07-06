@@ -16,22 +16,12 @@ import { CheckIcon, CopyIcon, DownloadIcon } from "lucide-react";
 import type { ConfigFileId, ConfigModel } from "@/lib/model-types";
 import type { ConfigState } from "@/lib/config-state";
 import { serializeToml } from "@/lib/toml-serialize";
+import { downloadFile } from "@/lib/export";
 
 export interface LiveTomlPreviewProps {
   model: ConfigModel;
   state: ConfigState;
   errorCount: number;
-}
-
-function download(fileName: string, content: string): void {
-  const url = URL.createObjectURL(
-    new Blob([content], { type: "application/toml" }),
-  );
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = fileName;
-  anchor.click();
-  URL.revokeObjectURL(url);
 }
 
 /**
@@ -60,7 +50,11 @@ export function LiveTomlPreview({
   }
 
   function save(file: ConfigFileId): void {
-    download(model.files[file].fileName, serializeToml(model, state)[file]);
+    downloadFile(
+      model.files[file].fileName,
+      serializeToml(model, state)[file],
+      "application/toml",
+    );
   }
 
   const files: ConfigFileId[] = ["common", "client"];

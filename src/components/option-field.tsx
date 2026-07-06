@@ -1,6 +1,5 @@
 import { type ReactElement } from "react";
 import {
-  Badge,
   Field,
   FieldContent,
   FieldDescription,
@@ -20,6 +19,7 @@ import { LocaleWidget } from "@/widgets/locale-widget";
 import { StringListWidget } from "@/widgets/string-list-widget";
 import { ColorWidget } from "@/widgets/color-widget";
 import { ChannelIdWidget } from "@/widgets/channel-id-widget";
+import { JsonStyleWidget } from "@/widgets/json-style-widget";
 
 export interface OptionFieldProps {
   node: MergedNode;
@@ -44,15 +44,6 @@ function asBoolean(value: LeafValue): boolean {
 
 function asStringList(value: LeafValue): string[] {
   return Array.isArray(value) ? value : [];
-}
-
-/** Read-only stub for the JSON style fields; the validated editor is Phase 3. */
-function JsonStyleStub({ value }: { value: string }): ReactElement {
-  return (
-    <pre className="max-h-40 overflow-auto rounded-md border border-border bg-muted/30 px-3 py-2 font-mono text-xs whitespace-pre-wrap text-muted-foreground">
-      {value}
-    </pre>
-  );
 }
 
 function control(
@@ -118,7 +109,13 @@ function control(
       );
     case "json-style":
     case "discord-embed":
-      return <JsonStyleStub value={asString(value)} />;
+      return (
+        <JsonStyleWidget
+          {...common}
+          value={asString(value)}
+          onChange={onChange}
+        />
+      );
     default:
       return (
         <StringWidget {...common} value={asString(value)} onChange={onChange} />
@@ -137,8 +134,6 @@ export function OptionField({
   const invalid = errors.length > 0;
   const description = node.help ?? node.comment ?? undefined;
   const horizontal = node.widget === "switch";
-  const editable =
-    node.widget !== "json-style" && node.widget !== "discord-embed";
 
   return (
     <Field
@@ -161,7 +156,6 @@ export function OptionField({
         <>
           <FieldLabel htmlFor={id} className="items-center gap-2">
             {node.label}
-            {!editable && <Badge variant="outline">Editable in Phase 3</Badge>}
           </FieldLabel>
           {control(node, id, value, onChange, invalid)}
           {description && (

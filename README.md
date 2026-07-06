@@ -10,8 +10,12 @@ extraction pipeline, deployment, and phased roadmap.
 
 ## Status
 
-Phases 0 (scaffold) and 1 (extraction pipeline) are implemented. The builder UI
-lands in Phase 2.
+Phases 0-4 are implemented: scaffold, extraction pipeline, runtime model with
+zod validation, all widgets (flat and dynamic, including the validated JSON
+style editor), TOML/JSON import with legacy migration, account-free share
+links (compressed diff in the URL hash, secrets excluded by default),
+secret-safe export, and the warn-but-allow completion review. Overlay content
+and polish land in Phase 5.
 
 ## Stack
 
